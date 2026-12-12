@@ -1,8 +1,5 @@
 
-/* =============================================
-   KANT — Main JavaScript
-   Sliders · Reveal · Particles · Nav · Tabs
-============================================= */
+
 
 document.addEventListener('DOMContentLoaded', () => {
 
