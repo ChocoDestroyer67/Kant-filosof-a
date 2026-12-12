@@ -1,18 +1,13 @@
-/* =============================================
-   KANT — Main JavaScript
-   Sliders · Reveal · Particles · Nav · Tabs
-============================================= */
-
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ── NAVBAR SCROLL ─────────────────────────────────────
+  
   const navbar = document.getElementById('navbar');
   const onScroll = () => {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // ── MOBILE NAV TOGGLE ─────────────────────────────────
+  
   const navToggle = document.getElementById('navToggle');
   const navLinks  = document.querySelector('.nav-links');
   navToggle?.addEventListener('click', () => {
@@ -23,12 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
     spans[1].style.opacity   = open ? '0' : '1';
     spans[2].style.transform = open ? 'rotate(-45deg) translate(5px,-5px)' : '';
   });
-  // Close on link click
+  
   navLinks?.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => navLinks.classList.remove('open'));
   });
 
-  // ── REVEAL ON SCROLL ──────────────────────────────────
+  
   const revealEls = document.querySelectorAll('.reveal');
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
@@ -45,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   revealEls.forEach(el => revealObs.observe(el));
 
-  // ── SLIDER SYSTEM ─────────────────────────────────────
+  
   const sliders = {};
 
   function initSlider(trackId) {
@@ -56,11 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = items.length;
     let current = 0;
 
-    // Build dots
+    
     const dotsContainers = document.querySelectorAll(`[data-slider="${trackId}"] ~ .slider-controls .slider-dots,
       .slider-controls [data-slider="${trackId}"]`);
 
-    // Find controls for this slider
+    
     const allControls  = document.querySelectorAll(`.slider-controls`);
     let myControls = null;
     allControls.forEach(ctrl => {
@@ -82,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function goTo(idx) {
       current = Math.max(0, Math.min(count - 1, idx));
-      // Responsive: how many visible?
+      
       const visibleCount = getVisibleCount();
       const maxOffset    = count - visibleCount;
       const safeIdx      = Math.min(current, maxOffset);
@@ -100,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function prev() { goTo(current - 1); }
     function next() { goTo(current + 1); }
 
-    // Buttons
+    
     myControls?.querySelectorAll('.slider-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const dir = parseInt(btn.dataset.dir);
@@ -108,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Touch / drag
+    
     let startX = 0, isDragging = false;
     track.addEventListener('touchstart', e => {
       startX = e.touches[0].clientX;
@@ -121,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       isDragging = false;
     });
 
-    // Mouse drag
+    
     let mouseStartX = 0;
     track.addEventListener('mousedown', e => {
       mouseStartX = e.clientX;
@@ -131,10 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (Math.abs(dx) > 40) dx < 0 ? next() : prev();
     });
 
-    // Recalc on resize
+    
     window.addEventListener('resize', () => goTo(current));
 
-    // Auto-play
+    
     let timer = setInterval(() => next(), 5000);
     track.addEventListener('mouseenter', () => clearInterval(timer));
     track.addEventListener('mouseleave', () => {
@@ -148,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSlider('contextSlider');
   initSlider('metaSlider');
 
-  // ── TABS ──────────────────────────────────────────────
+  
   const tabBtns   = document.querySelectorAll('.tab-btn');
   const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -162,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ── HERO PARTICLES ────────────────────────────────────
+  
   const particleContainer = document.getElementById('particles');
   if (particleContainer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (let i = 0; i < 28; i++) {
@@ -182,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ── TIMELINE ANIMATE ──────────────────────────────────
+  
   const timelineItems = document.querySelectorAll('.timeline-item');
   const tlObs = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
@@ -203,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tlObs.observe(item);
   });
 
-  // ── SMOOTH ANCHOR LINKS ───────────────────────────────
+  
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
       const target = document.querySelector(a.getAttribute('href'));
@@ -215,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ── HERO TITLE WORD-BY-WORD ANIMATE ───────────────────
+  
   const heroTitle = document.querySelector('.hero-title-line');
   if (heroTitle) {
     heroTitle.style.opacity    = '0';
@@ -249,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { heroActions.style.opacity = '1'; }, 100);
   }
 
-  // ── ACTIVE NAV LINK HIGHLIGHT ─────────────────────────
+  
   const sections = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a');
 
